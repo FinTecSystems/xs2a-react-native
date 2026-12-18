@@ -21,14 +21,13 @@
       "env": ["RCT_NEW_ARCH_ENABLED"],
       "inputs": [
         "package.json",
-        "*.podspec",
+        "ios/Package.swift",
         "ios",
         "src/*.ts",
         "src/*.tsx",
         "example/package.json",
         "example/ios",
-        "!example/ios/build",
-        "!example/ios/Pods"
+        "!example/ios/build"
       ],
       "outputs": []
     }

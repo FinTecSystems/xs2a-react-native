@@ -4,11 +4,12 @@ Integrate XS2A from Tink Germany into your React Native App.
 This React Native SDK is a wrapper of [xs2a-ios](https://github.com/FinTecSystems/xs2a-ios) and [xs2a-android](https://github.com/FinTecSystems/xs2a-android).
 
 > [!IMPORTANT]
-> **Upgrading to v3:** v3 raises the Android requirements (Kotlin 2.3+, `minSdkVersion` 24, `compileSdkVersion` 36) and updates the bundled native SDKs. See [Installation](#installation).
+> **Upgrading to v4:** Requires React Native 0.89 or newer and migrates iOS integration from CocoaPods to Swift Package Manager. Existing CocoaPods apps must migrate with `npx react-native spm add --deintegrate`. See [Installation](#installation).
 
 ## Requirements
 
 - iOS Version >= 15.1 (follows the minimum of your React Native version)
+- React Native >= 0.89.0
 - Android `minSdkVersion` >= 24
 - Kotlin >= 2.3 (Android)
 - Bundled native SDKs: `XS2AiOS` 2.3.4 and `com.fintecsystems:xs2awizard` 6.2.4
@@ -19,11 +20,13 @@ This React Native SDK is a wrapper of [xs2a-ios](https://github.com/FinTecSystem
 npm install @fintecsystems/xs2a-react-native --save
 ```
 
-### iOS
+### iOS (Swift Package Manager)
 ```sh
-cd ios/
-pod install
+cd ios
+npx react-native spm
 ```
+
+For an existing CocoaPods app, use `npx react-native spm add --deintegrate` from its `ios` directory to remove the CocoaPods integration and set up Swift packages.
 
 ### Android
 
@@ -48,15 +51,15 @@ If you use other Kotlin compiler plugins (KSP, kapt, Hilt, Compose, ...), update
 
 #### SDK versions
 
-Make sure that your app's `minSdkVersion` is **24 or higher** and that your `compileSdkVersion` and `targetSdkVersion` are **36 or higher**. The Android SDK also requires a current Android Gradle Plugin (the library itself is built with AGP 9.3). Remove a legacy `buildToolsVersion` pin if it is older than your `compileSdkVersion` requires.
+Make sure that your app's `minSdkVersion` is **24 or higher**, `compileSdkVersion` is **37 or higher**, and `targetSdkVersion` is **37 or higher**. The Android SDK also requires a current Android Gradle Plugin (the library itself is built with AGP 9.3). Remove a legacy `buildToolsVersion` pin if it is older than your `compileSdkVersion` requires.
 
 `android/build.gradle`
 ```groovy
 buildscript {
     ext {
         minSdkVersion = 24 // Upgrade if needed
-        compileSdkVersion = 36 // Upgrade if needed
-        targetSdkVersion = 36 // Upgrade if needed
+        compileSdkVersion = 37 // Upgrade if needed
+        targetSdkVersion = 37 // Upgrade if needed
         kotlinVersion = "2.4.10"
     }
 }
