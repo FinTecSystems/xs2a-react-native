@@ -1,6 +1,6 @@
 {
   "name": "@fintecsystems/xs2a-react-native",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "Integrate XS2A from Tink Germany into your React Native App.",
   "source": "./src/index.tsx",
   "main": "./lib/commonjs/index.js",
@@ -22,8 +22,8 @@
     "lib",
     "android",
     "ios",
+    "ios/Package.swift",
     "cpp",
-    "*.podspec",
     "react-native.config.js",
     "!ios/build",
     "!android/build",
@@ -71,8 +71,8 @@
     "@eslint/js": "^10.0.1",
     "@jest/globals": "^30.0.0",
     "@react-native/babel-preset": "0.89.0",
-    "@react-native/eslint-config": "0.87.1",
-    "@react-native/jest-preset": "0.87.1",
+    "@react-native/eslint-config": "0.89.0",
+    "@react-native/jest-preset": "0.89.0",
     "@release-it/conventional-changelog": "^12.0.0",
     "@types/react": "^19.2.0",
     "commitlint": "^21.2.1",
@@ -85,7 +85,7 @@
     "lefthook": "^2.1.4",
     "prettier": "^3.8.1",
     "react": "19.3.1",
-    "react-native": "0.88.1",
+    "react-native": "0.89.0",
     "react-native-builder-bob": "^0.43.0",
     "release-it": "^21.1.2",
     "turbo": "^2.8.21",
@@ -98,7 +98,10 @@
   },
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"
+    "react-native": ">=0.89.0"
+  },
+  "swiftpmConfig": {
+    "name": "Xs2aReactNative"
   },
   "workspaces": [
     "example"

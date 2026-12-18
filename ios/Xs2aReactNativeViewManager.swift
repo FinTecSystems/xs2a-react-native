@@ -1,3 +1,4 @@
+import React
 import XS2AiOS
 
 @objc(Xs2aReactNativeViewManager)
@@ -10,7 +11,7 @@ class Xs2aReactNativeViewManager: RCTViewManager {
 		return true
 	}
 	
-	override func constantsToExport() -> [AnyHashable : Any]! {
+	override func constantsToExport() -> [AnyHashable : Any] {
 		return [:]
 	}
 }
